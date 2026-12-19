@@ -13,18 +13,18 @@ const en: typeof import('./zh').default = {
   },
   footer: {
     brand: 'Nibwren',
-    desc: 'A tidy nest of handy online tools. Everything runs locally in your browser — your files never leave your device.',
+    desc: 'A nest full of handy little tools.',
     contact: 'Contact Us',
     email: 'Email:',
     copyright: '© 2026 Nibwren. All rights reserved.',
   },
   home: {
-    heading: 'Handy online tools, neatly nested',
-    subtitle: 'Compress images, crop photos, convert bookmarks and more — right in your browser, with no uploads',
+    heading: 'Handy online tools, all in one place',
+    subtitle: 'More practical tools are being added all the time',
     startBtn: 'Get Started',
     learnMore: 'Learn More',
     toolsSectionTitle: 'Featured Tools',
-    toolsSectionDesc: 'A small, carefully picked set of practical tools for everyday needs',
+    toolsSectionDesc: 'A carefully chosen set of practical tools for different everyday file tasks',
     noMatch: 'No tools found',
   },
   toolDetail: {
@@ -255,7 +255,7 @@ const en: typeof import('./zh').default = {
     },
     categories: {
       title: 'Tool Categories | Nibwren',
-      description: 'Browse all free online tools by category: image compression, image cropping, and bookmark conversion. No sign-up, no uploads.',
+      description: 'Browse all Nibwren online tools by category, including image compression, image cropping and bookmark conversion, all free to use.',
     },
     favorites: {
       title: 'My Favorites | Nibwren',
@@ -264,15 +264,15 @@ const en: typeof import('./zh').default = {
     tools: {
       'image-compressor': {
         title: 'Compress Image Online - Free JPG, PNG & WebP Compressor | Nibwren',
-        description: 'Compress images online for free. Reduce JPG, PNG and WebP file sizes with adjustable quality and batch processing. Keep your photos sharp while cutting file size. All processing happens locally in your browser — no uploads.',
+        description: 'Compress images online for free. Supports batch compression of JPG, PNG and WebP images with adjustable compression quality, reducing file size while keeping images sharp. All processing happens locally in your browser — no uploads.',
       },
       'image-cropper': {
         title: 'Crop Image Online - Free Photo Cropper with Ratios | Nibwren',
-        description: 'Crop images online for free. Draw a crop area, choose preset aspect ratios or crop freely, and export as JPG or PNG with adjustable quality. Fast, private, and runs entirely in your browser.',
+        description: 'Crop images online for free. Supports free cropping and multiple preset aspect ratios, with adjustable output format and quality. Drag to draw a crop area and finish cropping in one step — all processed locally in your browser.',
       },
       'bookmark-converter': {
         title: 'Bookmark Converter - Export HTML Bookmarks to PDF or Word | Nibwren',
-        description: 'Convert browser bookmarks to PDF or Word (.docx) for free. Import an HTML bookmarks file from Chrome, Edge, Firefox or Safari and preserve folders, titles and links. Everything runs locally in your browser.',
+        description: 'Convert browser bookmark HTML files to PDF or Word documents, preserving folder hierarchy and links. Supports bookmarks exported from Chrome, Edge, Firefox and other browsers, all done locally in your browser.',
       },
     },
   },
