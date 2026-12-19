@@ -9,7 +9,7 @@ function Home() {
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-4 pt-5 pb-16">
         {/* Hero Banner */}
         <section className="mb-16 animate-fade-in">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-neutral-900 via-neutral-900 to-neutral-800 text-white px-6 py-14 sm:px-12 sm:py-16 shadow-sm">
