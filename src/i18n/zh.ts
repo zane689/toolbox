@@ -20,7 +20,7 @@ const zh = {
   },
   home: {
     heading: '顺手的在线工具，都在这里',
-    subtitle: '图片压缩、图片裁剪、书签转换等实用工具，打开网页就能用，全部在浏览器本地完成，文件不上传',
+    subtitle: '更多免费实用工具持续更新，打开网页就能用',
     startBtn: '开始使用',
     learnMore: '了解更多',
     feature1Title: '打开即用',
