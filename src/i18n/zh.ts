@@ -1,6 +1,6 @@
 const zh = {
   nav: {
-    brand: '设计师工具',
+    brand: 'Nibwren',
     home: '首页',
     categories: '分类',
     more: '更多',
@@ -12,14 +12,14 @@ const zh = {
     switchLangTitle: '切换到英文',
   },
   footer: {
-    brand: '设计师工具网站',
-    desc: '为设计师提供各种实用工具的平台',
+    brand: 'Nibwren',
+    desc: '为设计师打造的随身工具匣，全部工具在浏览器本地运行，文件不会离开你的设备。',
     contact: '联系我们',
     email: '邮箱:',
-    copyright: '(c) 2026 设计师工具网站. 保留所有权利.',
+    copyright: '(c) 2026 Nibwren. 保留所有权利.',
   },
   home: {
-    heading: '设计师的工具箱',
+    heading: '设计师的随身工具匣',
     subtitle: '为设计师提供各种实用工具，让你的工作更加高效和专业',
     startBtn: '开始使用',
     learnMore: '了解更多',
@@ -251,30 +251,30 @@ const zh = {
   },
   seo: {
     lang: 'zh-CN',
-    siteName: '设计师工具网站',
+    siteName: 'Nibwren',
     home: {
-      title: '设计师工具网站 - 免费在线图片压缩、裁剪与书签转换工具',
+      title: 'Nibwren - 免费在线图片压缩、裁剪与书签转换工具',
       description: '免费在线图片压缩、图片裁剪、书签转换工具。压缩 JPG/PNG/WebP 图片、按比例裁剪图片、将浏览器书签导出为 PDF/Word，全部在浏览器本地完成，无需上传文件。',
     },
     categories: {
-      title: '工具分类 - 设计师工具网站',
-      description: '按分类浏览设计师工具网站的全部在线工具，包括图片压缩、图片裁剪和书签转换，均可免费使用。',
+      title: '工具分类 - Nibwren',
+      description: '按分类浏览 Nibwren 的全部在线工具，包括图片压缩、图片裁剪和书签转换，均可免费使用。',
     },
     favorites: {
-      title: '我的收藏 - 设计师工具网站',
+      title: '我的收藏 - Nibwren',
       description: '查看你收藏的常用在线工具，快速访问图片压缩、图片裁剪和书签转换。',
     },
     tools: {
       'image-compressor': {
-        title: '图片压缩 - 在线压缩 JPG/PNG/WebP 图片 | 设计师工具网站',
+        title: '图片压缩 - 在线压缩 JPG/PNG/WebP 图片 | Nibwren',
         description: '免费在线压缩图片，支持 JPG、PNG、WebP 批量压缩，可自定义压缩质量，减小图片体积同时保持清晰度。所有处理在浏览器本地完成，无需上传。',
       },
       'image-cropper': {
-        title: '图片裁剪 - 在线按比例裁剪图片 | 设计师工具网站',
+        title: '图片裁剪 - 在线按比例裁剪图片 | Nibwren',
         description: '免费在线裁剪图片，支持自由裁剪和多种预设比例，可调整输出格式与质量。拖拽绘制裁剪区域，一步完成图片裁剪，全部在浏览器本地处理。',
       },
       'bookmark-converter': {
-        title: '书签转换 - HTML 书签导出为 PDF/Word | 设计师工具网站',
+        title: '书签转换 - HTML 书签导出为 PDF/Word | Nibwren',
         description: '将浏览器导出的 HTML 书签文件转换为 PDF 或 Word 文档，保留文件夹层级与链接，支持 Chrome、Edge、Firefox 等浏览器，全部在本地完成。',
       },
     },

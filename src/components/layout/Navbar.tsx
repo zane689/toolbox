@@ -27,9 +27,12 @@ function Navbar() {
                 strokeLinejoin="round"
                 aria-hidden="true"
               >
-                <path d="M3 21l3.5-1 9.2-9.2a2.4 2.4 0 0 0 0-3.4l-.6-.6a2.4 2.4 0 0 0-3.4 0L2.5 16l-.5 5z" />
-                <path d="M14 7l3 3" />
-                <path d="M16 5l3 3" />
+                <path d="M16 7h.01" />
+                <path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20" />
+                <path d="m20 7 2 .5-2 .5" />
+                <path d="M10 18v3" />
+                <path d="M14 17.75V21" />
+                <path d="M7 18a6 6 0 0 0 3.84-10.61" />
               </svg>
               <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-white ring-2 ring-neutral-900" />
             </span>

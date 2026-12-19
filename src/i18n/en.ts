@@ -1,6 +1,6 @@
 const en: typeof import('./zh').default = {
   nav: {
-    brand: 'Designer Tools',
+    brand: 'Nibwren',
     home: 'Home',
     categories: 'Categories',
     more: 'More',
@@ -12,14 +12,14 @@ const en: typeof import('./zh').default = {
     switchLangTitle: 'Switch to Chinese',
   },
   footer: {
-    brand: 'Designer Tools',
-    desc: 'A platform providing practical tools for designers',
+    brand: 'Nibwren',
+    desc: 'A tidy nest of practical tools for designers. Everything runs locally in your browser — your files never leave your device.',
     contact: 'Contact Us',
     email: 'Email:',
-    copyright: '(c) 2026 Designer Tools. All rights reserved.',
+    copyright: '(c) 2026 Nibwren. All rights reserved.',
   },
   home: {
-    heading: "Designer's Toolbox",
+    heading: 'A tidy nest of design tools',
     subtitle: 'Practical tools for designers to work more efficiently and professionally',
     startBtn: 'Get Started',
     learnMore: 'Learn More',
@@ -251,30 +251,30 @@ const en: typeof import('./zh').default = {
   },
   seo: {
     lang: 'en',
-    siteName: 'Designer Tools',
+    siteName: 'Nibwren',
     home: {
-      title: 'Free Online Image Compressor, Cropper & Bookmark Converter | Designer Tools',
+      title: 'Free Online Image Compressor, Cropper & Bookmark Converter | Nibwren',
       description: 'Free online tools to compress images, crop photos, and convert browser bookmarks to PDF or Word. Compress JPG, PNG and WebP images, crop photos to any ratio. All processing runs locally in your browser — no uploads.',
     },
     categories: {
-      title: 'Tool Categories | Designer Tools',
+      title: 'Tool Categories | Nibwren',
       description: 'Browse all free online design tools by category: image compression, image cropping, and bookmark conversion. No sign-up, no uploads.',
     },
     favorites: {
-      title: 'My Favorites | Designer Tools',
+      title: 'My Favorites | Nibwren',
       description: 'Quickly access your saved tools, including the image compressor, image cropper, and bookmark converter.',
     },
     tools: {
       'image-compressor': {
-        title: 'Compress Image Online - Free JPG, PNG & WebP Compressor | Designer Tools',
+        title: 'Compress Image Online - Free JPG, PNG & WebP Compressor | Nibwren',
         description: 'Compress images online for free. Reduce JPG, PNG and WebP file sizes with adjustable quality and batch processing. Keep your photos sharp while cutting file size. All processing happens locally in your browser — no uploads.',
       },
       'image-cropper': {
-        title: 'Crop Image Online - Free Photo Cropper with Ratios | Designer Tools',
+        title: 'Crop Image Online - Free Photo Cropper with Ratios | Nibwren',
         description: 'Crop images online for free. Draw a crop area, choose preset aspect ratios or crop freely, and export as JPG or PNG with adjustable quality. Fast, private, and runs entirely in your browser.',
       },
       'bookmark-converter': {
-        title: 'Bookmark Converter - Export HTML Bookmarks to PDF or Word | Designer Tools',
+        title: 'Bookmark Converter - Export HTML Bookmarks to PDF or Word | Nibwren',
         description: 'Convert browser bookmarks to PDF or Word (.docx) for free. Import an HTML bookmarks file from Chrome, Edge, Firefox or Safari and preserve folders, titles and links. Everything runs locally in your browser.',
       },
     },
