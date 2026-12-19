@@ -13,7 +13,7 @@ const zh = {
   },
   footer: {
     brand: 'Nibwren',
-    desc: '一只装满实用小工具的巢，全部工具在浏览器本地运行，文件不会离开你的设备。',
+    desc: '一只装满实用小工具的巢。',
     contact: '联系我们',
     email: '邮箱:',
     copyright: '© 2026 Nibwren. 保留所有权利.',
