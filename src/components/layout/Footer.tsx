@@ -15,7 +15,15 @@ function Footer() {
           <div>
             <h4 className="text-base font-semibold mb-3">{t.footer.contact}</h4>
             <ul className="space-y-2 text-gray-400 text-sm">
-              <li>{t.footer.email} tongboh@163.com</li>
+              <li>
+                {t.footer.email}{' '}
+                <a
+                  href="mailto:zane689188@gmail.com"
+                  className="text-gray-300 hover:text-white transition-colors duration-200"
+                >
+                  zane689188@gmail.com
+                </a>
+              </li>
             </ul>
           </div>
         </div>
