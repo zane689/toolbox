@@ -29,10 +29,11 @@ ${urls}
 }
 
 function buildRobots(siteUrl: string): string {
+  // 不在这里写 Disallow: /admin —— robots 是公开文件，写出来等于告诉别人后台路径；
+  // 后台页面本身已输出 noindex，搜索引擎不会收录。
   return `User-agent: *
 Allow: /
 Disallow: /favorites
-Disallow: /admin
 
 Sitemap: ${siteUrl}/sitemap.xml
 `
