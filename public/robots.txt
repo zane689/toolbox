@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /favorites
-
-Sitemap: https://your-domain.com/sitemap.xml
