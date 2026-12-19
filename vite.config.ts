@@ -1,8 +1,8 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 
-/** 站点默认地址：未配置自定义域名时使用 Cloudflare Pages 默认域名 */
-const DEFAULT_SITE_URL = 'https://toolbox.pages.dev'
+/** 站点默认地址：未配置自定义域名时使用 Cloudflare 线上默认地址 */
+const DEFAULT_SITE_URL = 'https://toolbox.zane689188.workers.dev'
 
 /** 需要进入 sitemap 的公开路由（/admin、/favorites 等私有页面不收录） */
 const SITEMAP_ROUTES: { path: string; changefreq: string; priority: string }[] = [
