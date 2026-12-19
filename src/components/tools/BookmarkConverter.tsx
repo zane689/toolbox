@@ -23,7 +23,8 @@ const formatTimestamp = (ts?: string, locale = 'zh-CN') => {
 }
 
 function BookmarkConverter() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
+  const dateLocale = lang === 'en' ? 'en-US' : 'zh-CN'
   const [error, setError] = useState('')
   const [fileName, setFileName] = useState('')
   const [bookmarks, setBookmarks] = useState<BookmarkItem[]>([])
@@ -156,7 +157,7 @@ function BookmarkConverter() {
     try {
       const baseName = fileName.replace(/\.(html?|htm)$/i, '') || 'bookmarks'
       const rowsHtml = buildPrintRows(bookmarks)
-      const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>${escapeHtml(baseName)}</title>
+      const html = `<!DOCTYPE html><html lang="${t.seo.lang}"><head><meta charset="utf-8"><title>${escapeHtml(baseName)}</title>
 <style>
   @page { size: A4; margin: 18mm 16mm; }
   html, body { margin: 0; padding: 0; }
@@ -177,7 +178,7 @@ function BookmarkConverter() {
   .url { color: #1f4fb3; font-size: 9pt; margin-top: 0; word-break: break-all; }
   a { color: #1f4fb3; text-decoration: none; }
 </style></head><body>
-<h1>Bookmarks Export</h1>
+<h1>${escapeHtml(t.bookmarkConverter.exportDocTitle)}</h1>
 <div class="meta">${t.bookmarkConverter.exportMeta.replace('{file}', escapeHtml(fileName || 'bookmarks')).replace('{links}', String(totalLinks)).replace('{folders}', String(totalFolders))}</div>
 ${rowsHtml}
 </body></html>`
@@ -245,7 +246,7 @@ ${rowsHtml}
         )
         paras.push(...buildDocxChildren(it.children, docx))
       } else {
-        const dateStr = formatTimestamp(it.addDate, navigator.language)
+        const dateStr = formatTimestamp(it.addDate, dateLocale)
         paras.push(
           new Paragraph({
             children: [
@@ -276,14 +277,14 @@ ${rowsHtml}
       const { Document, Packer, Paragraph, HeadingLevel, TextRun, AlignmentType } = docx
       const doc = new Document({
         creator: t.footer.brand,
-        title: 'Bookmarks Export',
-        description: 'Converted from HTML bookmark file',
+        title: t.bookmarkConverter.exportDocTitle,
+        description: t.bookmarkConverter.exportDocDesc,
         sections: [
           {
             properties: {},
             children: [
               new Paragraph({
-                children: [new TextRun({ text: 'Bookmarks Export', bold: true, size: 36 })],
+                children: [new TextRun({ text: t.bookmarkConverter.exportDocTitle, bold: true, size: 36 })],
                 heading: HeadingLevel.TITLE,
                 alignment: AlignmentType.CENTER,
               }),

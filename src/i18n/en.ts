@@ -117,6 +117,8 @@ const en: typeof import('./zh').default = {
     unnamedFolder: 'Unnamed Folder',
     unnamedLink: 'Unnamed Link',
     exportMeta: 'Source: {file} | {links} links / {folders} folders',
+    exportDocTitle: 'Bookmarks Export',
+    exportDocDesc: 'Converted from HTML bookmark file',
     tips: [
       'Supports HTML bookmark files exported from Chrome / Edge / Firefox / Opera / QQ Browser',
       'Automatically parses folder structure, link titles and add dates',
@@ -230,6 +232,7 @@ const en: typeof import('./zh').default = {
     usageCount: 'Used by {count} tool(s)',
     rename: 'Rename',
     remove: 'Remove',
+    cancel: 'Cancel',
     removeTagConfirm: 'Remove this tag? Tools using it will lose it too',
     noTags: 'No tags yet, add one above',
   },

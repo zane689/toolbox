@@ -83,6 +83,7 @@ export function useSeo() {
     setMeta('property', 'og:type', 'website')
     setMeta('property', 'og:site_name', seo.siteName)
     setMeta('property', 'og:url', window.location.href)
+    setMeta('property', 'og:locale', seo.lang === 'en' ? 'en_US' : 'zh_CN')
 
     setMeta('name', 'robots', 'index, follow')
     setCanonical()

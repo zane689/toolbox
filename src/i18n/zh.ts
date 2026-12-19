@@ -117,6 +117,8 @@ const zh = {
     unnamedFolder: '未命名文件夹',
     unnamedLink: '未命名链接',
     exportMeta: '来源: {file} | 共 {links} 个链接 / {folders} 个文件夹',
+    exportDocTitle: '书签导出',
+    exportDocDesc: '由浏览器书签文件转换生成',
     tips: [
       '支持 Chrome / Edge / Firefox / Opera / QQ浏览器 浏览器导出的 HTML 书签文件',
       '自动解析文件夹结构、链接标题和添加时间',
@@ -230,6 +232,7 @@ const zh = {
     usageCount: '被 {count} 个工具使用',
     rename: '改名',
     remove: '移除',
+    cancel: '取消',
     removeTagConfirm: '移除该标签？已选择它的工具会同时去掉该标签',
     noTags: '还没有标签，先在上方添加',
   },

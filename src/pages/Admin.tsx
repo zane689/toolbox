@@ -787,7 +787,7 @@ function TagsTab() {
                       type="button"
                       onClick={() => setEditing(null)}
                       className="text-gray-400 hover:text-gray-600 p-1.5"
-                      aria-label="cancel"
+                      aria-label={t.admin.cancel}
                     >
                       <X className="h-4 w-4" />
                     </button>
