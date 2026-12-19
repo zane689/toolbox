@@ -17,7 +17,9 @@ function loadLang(): Lang {
   try {
     const saved = localStorage.getItem('i18n_lang')
     if (saved === 'zh' || saved === 'en') return saved
-  } catch {}
+  } catch {
+    // localStorage 不可用时回退到默认语言
+  }
   return 'zh'
 }
 
@@ -31,7 +33,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
       const next = prev === 'zh' ? 'en' : 'zh'
       try {
         localStorage.setItem('i18n_lang', next)
-      } catch {}
+      } catch {
+        // 存储失败不影响本次切换
+      }
       return next
     })
   }, [])

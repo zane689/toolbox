@@ -1,55 +1,23 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export type IconName = 'image' | 'crop' | 'bookmark'
-
-interface Tool {
-  id: string
-  title: string
-  description: string
-  category: string
-  iconName: IconName
-}
+export type IconName = 'image' | 'crop' | 'bookmark' | 'link'
 
 interface ToolStore {
-  tools: Tool[]
   favorites: string[]
   searchQuery: string
   addToFavorites: (id: string) => void
   removeFromFavorites: (id: string) => void
   setSearchQuery: (query: string) => void
-  getFilteredTools: () => Tool[]
-  getFavoriteTools: () => Tool[]
 }
 
-const mockTools: Tool[] = [
-  {
-    id: 'image-compressor',
-    title: '图片压缩',
-    description: '压缩图片大小，保持质量，支持多种格式',
-    category: '设计工具',
-    iconName: 'image'
-  },
-  {
-    id: 'image-cropper',
-    title: '图片裁剪',
-    description: '支持多种比例裁剪图片，自由调整裁剪区域',
-    category: '设计工具',
-    iconName: 'crop'
-  },
-  {
-    id: 'bookmark-converter',
-    title: '书签转换',
-    description: '将浏览器导出的 HTML 书签文件转换为 PDF 或 Word 格式',
-    category: '效率工具',
-    iconName: 'bookmark'
-  }
-]
-
+/**
+ * 全局状态只保存"用户数据"：收藏与搜索词。
+ * 工具元数据已移至 data/tools.ts，展示文案由 i18n 提供，此处不再存中文硬编码。
+ */
 export const useToolStore = create<ToolStore>()(
   persist(
-    (set, get) => ({
-      tools: mockTools,
+    (set) => ({
       favorites: [],
       searchQuery: '',
 
@@ -59,29 +27,15 @@ export const useToolStore = create<ToolStore>()(
       }),
 
       removeFromFavorites: (id) => set((state) => ({
-        favorites: state.favorites.filter(favId => favId !== id)
+        favorites: state.favorites.filter((favId) => favId !== id)
       })),
 
       setSearchQuery: (query) => set({ searchQuery: query }),
-
-      getFilteredTools: () => {
-        const { tools, searchQuery } = get()
-        if (!searchQuery) return tools
-        const query = searchQuery.toLowerCase()
-        return tools.filter(tool =>
-          tool.title.toLowerCase().includes(query) ||
-          tool.description.toLowerCase().includes(query) ||
-          tool.category.toLowerCase().includes(query)
-        )
-      },
-
-      getFavoriteTools: () => {
-        const { tools, favorites } = get()
-        return tools.filter(tool => favorites.includes(tool.id))
-      }
     }),
     {
-      name: 'tool-storage'
+      name: 'tool-storage',
+      // 只持久化收藏，避免旧的 tools 元数据被固化到 localStorage 覆盖新默认值
+      partialize: (state) => ({ favorites: state.favorites }),
     }
   )
 )

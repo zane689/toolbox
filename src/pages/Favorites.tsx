@@ -1,27 +1,10 @@
 import ToolCard from '../components/tools/ToolCard'
-import { useToolStore } from '../store/useToolStore'
 import { useI18n } from '../i18n/context'
+import { useLocalizedTools } from '../hooks/useLocalizedTools'
 
 function Favorites() {
   const { t } = useI18n()
-  const tools = useToolStore(state => state.tools)
-  const favorites = useToolStore(state => state.favorites)
-  const favoriteTools = tools.filter(tool => favorites.includes(tool.id))
-
-  const toolLabel = (id: string) => {
-    const map: Record<string, { title: string; desc: string; cat: string }> = {
-      'image-compressor': { title: t.tools.imageCompressor, desc: t.tools.imageCompressorDesc, cat: t.tools.designTool },
-      'image-cropper': { title: t.tools.imageCropper, desc: t.tools.imageCropperDesc, cat: t.tools.designTool },
-      'bookmark-converter': { title: t.tools.bookmarkConverter, desc: t.tools.bookmarkConverterDesc, cat: t.tools.efficiencyTool },
-    }
-    return map[id] || { title: id, desc: '', cat: '' }
-  }
-
-  const getToolCategoryKey = (category: string): string => {
-    if (category === '设计工具') return t.tools.designTool
-    if (category === '效率工具') return t.tools.efficiencyTool
-    return category
-  }
+  const { favoriteTools } = useLocalizedTools()
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -34,19 +17,20 @@ function Favorites() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {favoriteTools.map(tool => {
-            const labels = toolLabel(tool.id)
-            return (
-              <ToolCard
-                key={tool.id}
-                id={tool.id}
-                title={labels.title}
-                description={labels.desc}
-                category={getToolCategoryKey(tool.category)}
-                iconName={tool.iconName}
-              />
-            )
-          })}
+          {favoriteTools.map((tool) => (
+            <ToolCard
+              key={tool.id}
+              id={tool.id}
+              kind={tool.kind}
+              title={tool.title}
+              description={tool.description}
+              category={tool.categoryLabel}
+              iconName={tool.iconName}
+              image={tool.image}
+              tags={tool.tags}
+              externalUrl={tool.externalUrl}
+            />
+          ))}
         </div>
       )}
     </div>

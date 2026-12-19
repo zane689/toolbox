@@ -1,47 +1,30 @@
 import { useState } from 'react'
-import { Filter, Image } from 'lucide-react'
-import { useToolStore } from '../store/useToolStore'
+import { Filter, Image, Zap } from 'lucide-react'
 import ToolCard from '../components/tools/ToolCard'
 import { useI18n } from '../i18n/context'
+import { useLocalizedTools } from '../hooks/useLocalizedTools'
+import { getCategories, categoryLabelKey, type CategoryKey } from '../data/tools'
 
 const categoryIconMap: Record<string, React.ReactNode> = {
-  '设计工具': <Image className="h-5 w-5" />
+  design: <Image className="h-5 w-5" />,
+  efficiency: <Zap className="h-5 w-5" />,
 }
 
 function Categories() {
   const { t } = useI18n()
-  const getFilteredTools = useToolStore(state => state.getFilteredTools)
-  const allTools = useToolStore(state => state.tools)
-  const filteredTools = getFilteredTools()
-
-  const categories = Array.from(
-    new Set(allTools.map(tool => tool.category))
-  ).map((category) => ({
-    id: category,
-    name: category,
-    icon: categoryIconMap[category] || <Image className="h-5 w-5" />
-  }))
-
+  const { filteredTools } = useLocalizedTools()
   const [selectedCategory, setSelectedCategory] = useState<string>('all')
+
+  // 分类列表来自唯一数据源，展示文案走 i18n
+  const categories = getCategories().map((key: CategoryKey) => ({
+    id: key,
+    name: t.tools[categoryLabelKey[key]],
+    icon: categoryIconMap[key] || <Image className="h-5 w-5" />,
+  }))
 
   const displayTools = selectedCategory === 'all'
     ? filteredTools
-    : filteredTools.filter(tool => tool.category === selectedCategory)
-
-  const toolLabel = (id: string) => {
-    const map: Record<string, { title: string; desc: string; cat: string }> = {
-      'image-compressor': { title: t.tools.imageCompressor, desc: t.tools.imageCompressorDesc, cat: t.tools.designTool },
-      'image-cropper': { title: t.tools.imageCropper, desc: t.tools.imageCropperDesc, cat: t.tools.designTool },
-      'bookmark-converter': { title: t.tools.bookmarkConverter, desc: t.tools.bookmarkConverterDesc, cat: t.tools.efficiencyTool },
-    }
-    return map[id] || { title: id, desc: '', cat: '' }
-  }
-
-  const getToolCategoryKey = (category: string): string => {
-    if (category === '设计工具') return t.tools.designTool
-    if (category === '效率工具') return t.tools.efficiencyTool
-    return category
-  }
+    : filteredTools.filter((tool) => tool.category === selectedCategory)
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -76,7 +59,7 @@ function Categories() {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {category.icon}
-              {getToolCategoryKey(category.name)}
+              {category.name}
             </button>
           ))}
         </div>
@@ -93,20 +76,21 @@ function Categories() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {displayTools.map((tool, index) => {
-            const labels = toolLabel(tool.id)
-            return (
-              <div key={tool.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
-                <ToolCard
-                  id={tool.id}
-                  title={labels.title}
-                  description={labels.desc}
-                  category={getToolCategoryKey(tool.category)}
-                  iconName={tool.iconName}
-                />
-              </div>
-            )
-          })}
+          {displayTools.map((tool, index) => (
+            <div key={tool.id} className="animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+              <ToolCard
+                id={tool.id}
+                kind={tool.kind}
+                title={tool.title}
+                description={tool.description}
+                category={tool.categoryLabel}
+                iconName={tool.iconName}
+                image={tool.image}
+                tags={tool.tags}
+                externalUrl={tool.externalUrl}
+              />
+            </div>
+          ))}
         </div>
       )}
     </div>

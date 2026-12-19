@@ -1,27 +1,11 @@
-import { useToolStore } from '../store/useToolStore'
 import ToolCard from '../components/tools/ToolCard'
 import { Lightbulb, Zap, Layout } from 'lucide-react'
 import { useI18n } from '../i18n/context'
+import { useLocalizedTools } from '../hooks/useLocalizedTools'
 
 function Home() {
   const { t } = useI18n()
-  const getFilteredTools = useToolStore(state => state.getFilteredTools)
-  const tools = getFilteredTools()
-
-  const toolLabel = (id: string) => {
-    const map: Record<string, { title: string; desc: string; cat: string }> = {
-      'image-compressor': { title: t.tools.imageCompressor, desc: t.tools.imageCompressorDesc, cat: t.tools.designTool },
-      'image-cropper': { title: t.tools.imageCropper, desc: t.tools.imageCropperDesc, cat: t.tools.designTool },
-      'bookmark-converter': { title: t.tools.bookmarkConverter, desc: t.tools.bookmarkConverterDesc, cat: t.tools.efficiencyTool },
-    }
-    return map[id] || { title: id, desc: '', cat: '' }
-  }
-
-  const getToolCategoryKey = (category: string): string => {
-    if (category === '设计工具') return t.tools.designTool
-    if (category === '效率工具') return t.tools.efficiencyTool
-    return category
-  }
+  const { filteredTools: tools } = useLocalizedTools()
 
   return (
     <div className="min-h-screen bg-white">
@@ -87,20 +71,21 @@ function Home() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {tools.map((tool, index) => {
-                const labels = toolLabel(tool.id)
-                return (
-                  <div key={tool.id} className="animate-fade-in h-full" style={{ animationDelay: `${index * 0.1}s` }}>
-                    <ToolCard
-                      id={tool.id}
-                      title={labels.title}
-                      description={labels.desc}
-                      category={getToolCategoryKey(tool.category)}
-                      iconName={tool.iconName}
-                    />
-                  </div>
-                )
-              })}
+              {tools.map((tool, index) => (
+                <div key={tool.id} className="animate-fade-in h-full" style={{ animationDelay: `${index * 0.1}s` }}>
+                  <ToolCard
+                    id={tool.id}
+                    kind={tool.kind}
+                    title={tool.title}
+                    description={tool.description}
+                    category={tool.categoryLabel}
+                    iconName={tool.iconName}
+                    image={tool.image}
+                    tags={tool.tags}
+                    externalUrl={tool.externalUrl}
+                  />
+                </div>
+              ))}
             </div>
           )}
         </section>

@@ -1,13 +1,6 @@
 import { useState, useRef, useMemo } from 'react'
 import { Upload, Download, X, FileText, Folder, Link as LinkIcon, FileType, ChevronDown, ChevronRight } from 'lucide-react'
-import {
-  Document,
-  Packer,
-  Paragraph,
-  HeadingLevel,
-  TextRun,
-  AlignmentType,
-} from 'docx'
+import type { Paragraph } from 'docx'
 import { saveAs } from './utils/saveAs'
 import { useI18n } from '../../i18n/context'
 
@@ -200,7 +193,11 @@ ${rowsHtml}
       document.body.appendChild(iframe)
 
       const cleanup = () => {
-        try { document.body.removeChild(iframe) } catch {}
+        try {
+          document.body.removeChild(iframe)
+        } catch {
+          // iframe 可能已被移除，忽略
+        }
       }
 
       const printDone = new Promise<void>((resolve) => {
@@ -235,7 +232,8 @@ ${rowsHtml}
     }
   }
 
-  const buildDocxChildren = (items: BookmarkItem[]): Paragraph[] => {
+  const buildDocxChildren = (items: BookmarkItem[], docx: typeof import('docx')): Paragraph[] => {
+    const { Paragraph, HeadingLevel, TextRun } = docx
     const paras: Paragraph[] = []
     for (const it of items) {
       if (it.type === 'folder') {
@@ -245,7 +243,7 @@ ${rowsHtml}
             heading: HeadingLevel.HEADING_2,
           })
         )
-        paras.push(...buildDocxChildren(it.children))
+        paras.push(...buildDocxChildren(it.children, docx))
       } else {
         const dateStr = formatTimestamp(it.addDate, navigator.language)
         paras.push(
@@ -273,6 +271,9 @@ ${rowsHtml}
     setIsConverting(true)
     setError('')
     try {
+      // docx 体积较大，仅在用户点击导出 Word 时按需加载
+      const docx = await import('docx')
+      const { Document, Packer, Paragraph, HeadingLevel, TextRun, AlignmentType } = docx
       const doc = new Document({
         creator: t.footer.brand,
         title: 'Bookmarks Export',
@@ -299,7 +300,7 @@ ${rowsHtml}
                 alignment: AlignmentType.CENTER,
               }),
               new Paragraph({ children: [new TextRun({ text: '' })] }),
-              ...buildDocxChildren(bookmarks),
+              ...buildDocxChildren(bookmarks, docx),
             ],
           },
         ],
