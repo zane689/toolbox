@@ -19,7 +19,7 @@ const zh = {
     copyright: '(c) 2026 Nibwren. 保留所有权利.',
   },
   home: {
-    heading: '顺手的在线工具，都在这只巢里',
+    heading: '顺手的在线工具，都在这里',
     subtitle: '图片压缩、图片裁剪、书签转换等实用工具，打开网页就能用，全部在浏览器本地完成，文件不上传',
     startBtn: '开始使用',
     learnMore: '了解更多',
