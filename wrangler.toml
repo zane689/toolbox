@@ -1,5 +1,5 @@
-# Cloudflare Workers 部署配置（静态资源站点，对应 toolbox.zane689188.workers.dev）
-name = "toolbox"
+# Cloudflare Workers 部署配置（静态资源站点，对应 nibwren.zane689188.workers.dev）
+name = "nibwren"
 compatibility_date = "2026-12-01"
 
 [assets]
