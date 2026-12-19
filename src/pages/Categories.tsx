@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Filter, Image, Zap } from 'lucide-react'
 import ToolCard from '../components/tools/ToolCard'
+import PageBanner from '../components/layout/PageBanner'
 import { useI18n } from '../i18n/context'
 import { useLocalizedTools } from '../hooks/useLocalizedTools'
 import { getCategories, categoryLabelKey, type CategoryKey } from '../data/tools'
@@ -27,16 +28,9 @@ function Categories() {
     : filteredTools.filter((tool) => tool.category === selectedCategory)
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Hero Section */}
-      <section className="text-center mb-16 animate-fade-in">
-        <h1 className="text-4xl font-bold mb-4 text-gray-900">
-          {t.categories.title}
-        </h1>
-        <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-          {t.categories.subtitle}
-        </p>
-      </section>
+    <div className="container mx-auto px-4 pt-5 pb-8">
+      {/* Hero Banner */}
+      <PageBanner title={t.categories.title} subtitle={t.categories.subtitle} />
 
       {/* Category Filters */}
       <div className="mb-12 animate-slide-up">
