@@ -1,5 +1,4 @@
 import ToolCard from '../components/tools/ToolCard'
-import { Lightbulb, Zap, Layout } from 'lucide-react'
 import { useI18n } from '../i18n/context'
 import { useLocalizedTools } from '../hooks/useLocalizedTools'
 
@@ -26,33 +25,6 @@ function Home() {
               <button className="btn-secondary">
                 {t.home.learnMore}
               </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Features Section */}
-        <section className="mb-20 animate-slide-up">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gray-50 rounded-lg p-6 text-center card-hover">
-              <div className="inline-block p-2 bg-white rounded-lg mb-4 shadow-sm">
-                <Lightbulb className="h-6 w-6 text-gray-700" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2 text-gray-900">{t.home.feature1Title}</h3>
-              <p className="text-gray-600 text-sm">{t.home.feature1Desc}</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-6 text-center card-hover">
-              <div className="inline-block p-2 bg-white rounded-lg mb-4 shadow-sm">
-                <Zap className="h-6 w-6 text-gray-700" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2 text-gray-900">{t.home.feature2Title}</h3>
-              <p className="text-gray-600 text-sm">{t.home.feature2Desc}</p>
-            </div>
-            <div className="bg-gray-50 rounded-lg p-6 text-center card-hover">
-              <div className="inline-block p-2 bg-white rounded-lg mb-4 shadow-sm">
-                <Layout className="h-6 w-6 text-gray-700" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2 text-gray-900">{t.home.feature3Title}</h3>
-              <p className="text-gray-600 text-sm">{t.home.feature3Desc}</p>
             </div>
           </div>
         </section>
