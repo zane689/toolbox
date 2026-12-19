@@ -20,7 +20,7 @@ const zh = {
   },
   home: {
     heading: '顺手的在线工具，都在这里',
-    subtitle: '更多免费实用工具持续更新，打开网页就能用',
+    subtitle: '更多实用工具持续更新中',
     startBtn: '开始使用',
     learnMore: '了解更多',
     feature1Title: '打开即用',
