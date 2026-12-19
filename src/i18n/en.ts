@@ -16,7 +16,7 @@ const en: typeof import('./zh').default = {
     desc: 'A tidy nest of handy online tools. Everything runs locally in your browser — your files never leave your device.',
     contact: 'Contact Us',
     email: 'Email:',
-    copyright: '(c) 2026 Nibwren. All rights reserved.',
+    copyright: '© 2026 Nibwren. All rights reserved.',
   },
   home: {
     heading: 'Handy online tools, neatly nested',

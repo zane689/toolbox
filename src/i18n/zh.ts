@@ -16,7 +16,7 @@ const zh = {
     desc: '一只装满实用小工具的巢，全部工具在浏览器本地运行，文件不会离开你的设备。',
     contact: '联系我们',
     email: '邮箱:',
-    copyright: '(c) 2026 Nibwren. 保留所有权利.',
+    copyright: '© 2026 Nibwren. 保留所有权利.',
   },
   home: {
     heading: '顺手的在线工具，都在这里',
